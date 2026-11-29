@@ -1,0 +1,636 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>O‘zbekiston davlat ramzlari</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f8ff;
+    color: #172b4d;
+    line-height: 1.7;
+}
+
+:root {
+    --blue: #0038a8;
+    --sky: #008baf;
+    --green: #16864a;
+    --red: #dd2a1b;
+    --white: #ffffff;
+}
+
+header {
+    background: linear-gradient(135deg, #0038a8, #008baf);
+    color: white;
+    padding: 25px 18px 55px;
+    text-align: center;
+}
+
+.top-label {
+    display: inline-block;
+    border: 1px solid #ffffff66;
+    border-radius: 30px;
+    padding: 5px 15px;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+header h1 {
+    font-size: clamp(28px, 6vw, 48px);
+    line-height: 1.2;
+    margin-bottom: 15px;
+}
+
+header p {
+    max-width: 600px;
+    margin: auto;
+    color: #e4f3ff;
+}
+
+nav {
+    background: white;
+    padding: 14px 10px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 4px 15px #001b4d12;
+}
+
+nav a {
+    color: var(--blue);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 7px 12px;
+    border-radius: 20px;
+}
+
+nav a:hover {
+    background: #eaf2ff;
+}
+
+.container {
+    width: 92%;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.hero {
+    margin-top: -28px;
+    background: white;
+    padding: 22px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px #0038a81a;
+    text-align: center;
+}
+
+.hero img {
+    width: 100%;
+    max-width: 650px;
+    border-radius: 12px;
+    display: block;
+    margin: 0 auto 18px;
+}
+
+.hero h2 {
+    color: var(--blue);
+    font-size: 25px;
+}
+
+.hero p {
+    color: #60718c;
+    margin-top: 8px;
+}
+
+.section {
+    padding: 55px 0 10px;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.section-title h2 {
+    color: var(--blue);
+    font-size: 27px;
+}
+
+.section-title p {
+    color: #687994;
+    margin-top: 5px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    border-radius: 18px;
+    padding: 22px;
+    box-shadow: 0 5px 20px #0038a80c;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px #0038a81a;
+}
+
+.card h3 {
+    color: var(--blue);
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: #536581;
+    margin-bottom: 12px;
+}
+
+.symbol-img {
+    width: 100%;
+    height: 200px;
+    object-fit: contain;
+    margin-bottom: 15px;
+    background: #f5f8ff;
+    border-radius: 12px;
+    padding: 12px;
+}
+
+.date {
+    display: inline-block;
+    background: #eaf2ff;
+    color: var(--blue);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 13px;
+    margin: 5px 0 12px;
+}
+
+.link {
+    display: inline-block;
+    color: var(--blue);
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+.link:hover {
+    text-decoration: underline;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+}
+
+.info-box {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    border-left: 5px solid var(--blue);
+    box-shadow: 0 4px 15px #0038a80d;
+}
+
+.info-box h3 {
+    color: var(--blue);
+    margin-bottom: 7px;
+}
+
+.info-box p {
+    color: #536581;
+}
+
+.timeline {
+    border-left: 3px solid #cbdcff;
+    margin: 20px 0 0 12px;
+    padding-left: 22px;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 25px;
+    background: white;
+    padding: 18px;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px #0038a80d;
+}
+
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -32px;
+    top: 24px;
+    width: 15px;
+    height: 15px;
+    background: var(--blue);
+    border: 3px solid #f4f8ff;
+    border-radius: 50%;
+}
+
+.timeline-item h3 {
+    color: var(--blue);
+}
+
+.timeline-item p {
+    color: #536581;
+}
+
+.fact {
+    background: linear-gradient(135deg, #0038a8, #008baf);
+    color: white;
+    border-radius: 18px;
+    padding: 25px;
+    margin-bottom: 18px;
+}
+
+.fact h3 {
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.fact p {
+    color: #e4f3ff;
+}
+
+.source-list {
+    display: grid;
+    gap: 12px;
+}
+
+.source-list a {
+    display: block;
+    background: white;
+    color: var(--blue);
+    padding: 15px 18px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: bold;
+    box-shadow: 0 4px 15px #0038a80d;
+}
+
+.source-list a:hover {
+    background: #eaf2ff;
+}
+
+footer {
+    margin-top: 60px;
+    background: #06265e;
+    color: white;
+    text-align: center;
+    padding: 30px 18px;
+}
+
+footer p {
+    color: #c9dcff;
+    font-size: 14px;
+}
+
+footer h2 {
+    margin-bottom: 8px;
+}
+
+@media (min-width: 650px) {
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .info-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="top-label">O‘ZBEKISTON RESPUBLIKASI</div>
+
+    <h1>DAVLAT RAMZLARI</h1>
+
+    <p>
+        Mustaqillik, milliy g‘urur va xalqimiz
+        birdamligining muqaddas timsollari
+    </p>
+</header>
+
+<nav>
+    <a href="#bosh">Bosh sahifa</a>
+    <a href="#ramzlar">Ramzlar</a>
+    <a href="#infografika">Infografika</a>
+    <a href="#tarix">Tarix</a>
+    <a href="#manbalar">Manbalar</a>
+</nav>
+
+<main class="container">
+
+    <!-- BOSH SAHIFA -->
+
+    <section class="hero" id="bosh">
+
+        <img
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Uzbekistan.svg"
+            alt="O‘zbekiston davlat bayrog‘i">
+
+        <h2>O‘zbekiston — mening Vatanim</h2>
+
+        <p>
+            Davlat ramzlari mamlakatimizning suvereniteti,
+            mustaqilligi va o‘ziga xosligini ifodalaydi.
+            Ularga bayroq, gerb va madhiya kiradi.
+        </p>
+
+    </section>
+
+    <!-- DAVLAT RAMZLARI -->
+
+    <section class="section" id="ramzlar">
+
+        <div class="section-title">
+            <h2>🇺🇿 Davlat ramzlari</h2>
+            <p>Vatanimizning uch muqaddas timsoli</p>
+        </div>
+
+        <div class="cards">
+
+            <!-- BAYROQ -->
+
+            <article class="card">
+
+                <img
+                    class="symbol-img"
+                    src="https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Uzbekistan.svg"
+                    alt="O‘zbekiston davlat bayrog‘i">
+
+                <h3>Davlat bayrog‘i</h3>
+
+                <span class="date">1991-yil 18-noyabr</span>
+
+                <p>
+                    O‘zbekiston Respublikasining davlat bayrog‘i
+                    mustaqil davlatimizning suvereniteti ramzidir.
+                    Bayroq moviy, oq va yashil rangli enlardan
+                    hamda qizil hoshiyalardan tashkil topgan.
+                </p>
+
+                <p>
+                    Unda yarim oy va 12 ta yulduz tasvirlangan.
+                </p>
+
+                <a class="link"
+                   href="https://uz.wikipedia.org/wiki/O%CA%BBzbekiston_davlat_bayrog%CA%BBi"
+                   target="_blank">
+                    Vikipediyada o‘qish →
+                </a>
+
+            </article>
+
+            <!-- GERB -->
+
+            <article class="card">
+
+                <img
+                    class="symbol-img"
+                    src="https://commons.wikimedia.org/wiki/Special:FilePath/Emblem_of_Uzbekistan.svg"
+                    alt="O‘zbekiston davlat gerbi">
+
+                <h3>Davlat gerbi</h3>
+
+                <span class="date">1992-yil 2-iyul</span>
+
+                <p>
+                    O‘zbekiston Respublikasining davlat gerbida
+                    qanotlarini yozgan Humo qushi, quyosh,
+                    tog‘lar, daryolar, bug‘doy va paxta tasvirlangan.
+                </p>
+
+                <p>
+                    Gerb xalqimizning ezgu orzu-umidlari,
+                    tinchlik va farovonlikka intilishini ifodalaydi.
+                </p>
+
+                <a class="link"
+                   href="https://uz.wikipedia.org/wiki/O%CA%BBzbekiston_davlat_gerbi"
+                   target="_blank">
+                    Vikipediyada o‘qish →
+                </a>
+
+            </article>
+
+            <!-- MADHIYA -->
+
+            <article class="card">
+
+                <div class="symbol-img"
+                     style="display:flex;align-items:center;justify-content:center;font-size:75px;">
+                    🎵
+                </div>
+
+                <h3>Davlat madhiyasi</h3>
+
+                <span class="date">1992-yil 10-dekabr</span>
+
+                <p>
+                    O‘zbekiston Respublikasining davlat madhiyasi
+                    Vatanimizga bo‘lgan muhabbat, xalqimizning
+                    orzu-umidlari va mustaqilligini ulug‘laydi.
+                </p>
+
+                <p>
+                    Musiqasi — Mutal Burhonov.
+                    So‘zlari — Abdulla Oripov.
+                </p>
+
+                <a class="link"
+                   href="https://uz.wikipedia.org/wiki/O%CA%BBzbekiston_davlat_madhiyasi"
+                   target="_blank">
+                    Vikipediyada o‘qish →
+                </a>
+
+            </article>
+
+        </div>
+    </section>
+
+    <!-- INFOGRAFIKA -->
+
+    <section class="section" id="infografika">
+
+        <div class="section-title">
+            <h2>📊 Davlat ramzlari infografikasi</h2>
+            <p>Asosiy ma’lumotlar bir sahifada</p>
+        </div>
+
+        <div class="info-grid">
+
+            <div class="info-box">
+                <h3>🇺🇿 Bayroq</h3>
+                <p>Qabul qilingan sana</p>
+                <strong>18.11.1991</strong>
+                <p>12 ta yulduz</p>
+            </div>
+
+            <div class="info-box">
+                <h3>🦅 Gerb</h3>
+                <p>Qabul qilingan sana</p>
+                <strong>02.07.1992</strong>
+                <p>Markazida Humo qushi</p>
+            </div>
+
+            <div class="info-box">
+                <h3>🎵 Madhiya</h3>
+                <p>Qabul qilingan sana</p>
+                <strong>10.12.1992</strong>
+                <p>So‘zi va musiqasi mualliflari</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- TARIX -->
+
+    <section class="section" id="tarix">
+
+        <div class="section-title">
+            <h2>📅 Davlat ramzlari tarixi</h2>
+            <p>Mustaqillikdan keyingi muhim sanalar</p>
+        </div>
+
+        <div class="timeline">
+
+            <div class="timeline-item">
+                <h3>1991-yil 18-noyabr</h3>
+                <p>
+                    O‘zbekiston Respublikasining davlat bayrog‘i
+                    to‘g‘risidagi qonun qabul qilindi.
+                </p>
+            </div>
+
+            <div class="timeline-item">
+                <h3>1992-yil 2-iyul</h3>
+                <p>
+                    O‘zbekiston Respublikasining davlat gerbi
+                    tasdiqlandi.
+                </p>
+            </div>
+
+            <div class="timeline-item">
+                <h3>1992-yil 10-dekabr</h3>
+                <p>
+                    O‘zbekiston Respublikasining davlat madhiyasi
+                    to‘g‘risidagi qonun qabul qilindi.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- QIZIQARLI FAKTLAR -->
+
+    <section class="section">
+
+        <div class="section-title">
+            <h2>💡 Qiziqarli faktlar</h2>
+            <p>Davlat ramzlari haqida bilib oling</p>
+        </div>
+
+        <div class="fact">
+            <h3>Bayroqning o‘lchami</h3>
+            <p>
+                Davlat bayrog‘ining uzunligi 250 sm,
+                kengligi 125 sm. Uning nisbati 2:1.
+            </p>
+        </div>
+
+        <div class="fact">
+            <h3>12 ta yulduz</h3>
+            <p>
+                Bayrog‘imizda 12 ta oq yulduz joylashgan.
+                Ular bayroqning o‘ziga xos muhim elementidir.
+            </p>
+        </div>
+
+        <div class="fact">
+            <h3>Humo qushi</h3>
+            <p>
+                Davlat gerbida tasvirlangan Humo qushi
+                baxt, ezgulik va erkinlik timsoli sifatida
+                talqin qilinadi.
+            </p>
+        </div>
+
+    </section>
+
+    <!-- MANBALAR -->
+
+    <section class="section" id="manbalar">
+
+        <div class="section-title">
+            <h2>📚 Foydalanilgan manbalar</h2>
+            <p>Qo‘shimcha ma’lumotlar bilan tanishing</p>
+        </div>
+
+        <div class="source-list">
+
+            <a href="https://lex.uz/uz/symbols" target="_blank">
+                Lex.uz — O‘zbekiston davlat ramzlari
+            </a>
+
+            <a href="https://uz.wikipedia.org/wiki/O%CA%BBzbekiston_davlat_bayrog%CA%BBi"
+               target="_blank">
+                Vikipediya — Davlat bayrog‘i
+            </a>
+
+            <a href="https://uz.wikipedia.org/wiki/O%CA%BBzbekiston_davlat_gerbi"
+               target="_blank">
+                Vikipediya — Davlat gerbi
+            </a>
+
+            <a href="https://uz.wikipedia.org/wiki/O%CA%BBzbekiston_davlat_madhiyasi"
+               target="_blank">
+                Vikipediya — Davlat madhiyasi
+            </a>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    <h2>🇺🇿 O‘zbekiston — mening faxrim!</h2>
+    <p>
+        Davlat ramzlariga hurmat — Vatanga hurmat.
+    </p>
+    <p style="margin-top:12px;">
+        O‘quv loyihasi
+    </p>
+</footer>
+
+</body>
+</html>
+
